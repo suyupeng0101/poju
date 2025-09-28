@@ -1,0 +1,440 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #87CEEB 0%, #98E4FF 50%, #87CEEB 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-header {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.score-panel {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+}
+
+.score-item .label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.score-item span:last-child {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.game-area {
+    flex: 1;
+    background: linear-gradient(to bottom, 
+        #87CEEB 0%, 
+        #98E4FF 30%, 
+        #DEB887 30%, 
+        #8B4513 100%);
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+}
+
+.miner-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.miner {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.miner-body {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: relative;
+    border: 3px solid #FF8C00;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.miner-body::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 8px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+}
+
+.miner-body::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 8px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+}
+
+.miner-rope {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100px;
+    background: linear-gradient(to bottom, #8B4513, #A0522D);
+    border-radius: 2px;
+    transform-origin: top center;
+    transition: all 0.1s ease;
+    box-shadow: 1px 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.miner-hook {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(45deg, #C0C0C0, #808080);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.underground {
+    position: absolute;
+    top: 30%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, 
+        rgba(139, 69, 19, 0.8) 0%, 
+        rgba(101, 67, 33, 0.9) 100%);
+}
+
+.treasures {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.treasure {
+    position: absolute;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.treasure:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.treasure.gold {
+    background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+    border: 2px solid #FF8C00;
+}
+
+.treasure.diamond {
+    background: radial-gradient(circle, #E0E0E0 0%, #87CEEB 100%);
+    border: 2px solid #4682B4;
+}
+
+.treasure.ruby {
+    background: radial-gradient(circle, #FF0000 0%, #8B0000 100%);
+    border: 2px solid #DC143C;
+}
+
+.treasure.emerald {
+    background: radial-gradient(circle, #00FF00 0%, #008B00 100%);
+    border: 2px solid #228B22;
+}
+
+.treasure.rock {
+    background: radial-gradient(circle, #A9A9A9 0%, #696969 100%);
+    border: 2px solid #808080;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    min-width: 120px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.instructions {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.instructions p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.game-over-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 28px;
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.modal-content #finalScore {
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 24px;
+}
+
+@keyframes swing {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-50%) rotate(15deg); }
+    75% { transform: translateX(-50%) rotate(-15deg); }
+}
+
+.swinging {
+    animation: swing 1.5s ease-in-out infinite;
+}
+
+@keyframes pullUp {
+    0% { height: var(--rope-length); }
+    100% { height: 100px; }
+}
+
+.pulling {
+    animation: pullUp 2s ease-in-out;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    25% { opacity: 0.8; transform: scale(1.05) rotate(90deg); }
+    50% { opacity: 0.6; transform: scale(1.1) rotate(180deg); }
+    75% { opacity: 0.8; transform: scale(1.05) rotate(270deg); }
+}
+
+.sparkle {
+    animation: sparkle 0.8s ease-in-out infinite;
+}
+
+@keyframes treasureGlow {
+    0%, 100% { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+    50% { box-shadow: 0 5px 20px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3); }
+}
+
+.treasure.gold {
+    animation: treasureGlow 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.treasure.diamond {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.treasure.ruby {
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+    100% { filter: brightness(1); }
+}
+
+.treasure.emerald {
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-1px); }
+    75% { transform: translateX(1px); }
+}
+
+.treasure.rock:hover {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes levelUp {
+    0% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+    100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+.level-up {
+    animation: levelUp 1s ease-in-out;
+}
+
+@keyframes coinCollect {
+    0% { transform: scale(1) translateY(0); opacity: 1; }
+    50% { transform: scale(1.3) translateY(-20px); opacity: 0.8; }
+    100% { transform: scale(0) translateY(-40px); opacity: 0; }
+}
+
+.collect-animation {
+    animation: coinCollect 0.6s ease-out forwards;
+}
+
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .score-panel {
+        gap: 10px;
+    }
+    
+    .score-item {
+        min-width: 80px;
+    }
+    
+    .score-item span:last-child {
+        font-size: 18px;
+    }
+    
+    .game-area {
+        min-height: 400px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+        min-width: 100px;
+    }
+    
+    .instructions p {
+        font-size: 14px;
+    }
+}

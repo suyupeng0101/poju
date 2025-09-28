@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金挖矿 - Gold Miner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="score-panel">
+                <div class="score-item">
+                    <span class="label">得分:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">目标:</span>
+                    <span id="target">1000</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">时间:</span>
+                    <span id="time">60</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">关卡:</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="miner-container">
+                <div class="miner" id="miner">
+                    <div class="miner-body"></div>
+                    <div class="miner-rope" id="rope">
+                        <div class="miner-hook" id="hook"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="underground">
+                <div class="treasures" id="treasures"></div>
+            </div>
+        </div>
+        
+        <div class="game-controls">
+            <button id="startBtn" class="btn btn-primary">开始游戏</button>
+            <button id="pauseBtn" class="btn btn-secondary">暂停</button>
+            <button id="restartBtn" class="btn btn-warning">重新开始</button>
+        </div>
+        
+        <div class="instructions">
+            <p>点击空格键或点击屏幕来放下挖矿钩，抓取黄金和宝石来获得分数！</p>
+        </div>
+    </div>
+    
+    <div class="game-over-modal" id="gameOverModal" style="display: none;">
+        <div class="modal-content">
+            <h2>游戏结束</h2>
+            <p id="gameResult"></p>
+            <p>最终得分: <span id="finalScore"></span></p>
+            <button id="playAgainBtn" class="btn btn-primary">再玩一次</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
